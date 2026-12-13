@@ -1,3 +1,4 @@
+<img width="1845" height="887" alt="Capture d&#39;écran 2026-12-13 174918" src="https://github.com/user-attachments/assets/f9ef2d5e-9243-44c6-8a56-98f11e2fc56b" />
 # TP6 gRPC : Microservices « Calculatrice » avec gRPC et Protocol Buffers
 
 **Faculté des Sciences de Sfax – Département d'informatique et des Communications**
@@ -74,6 +75,7 @@ message CalculRequest  { string operateur = 1; int32 a = 2; int32 b = 3; }
 message CalculReponse  { string operateur = 1; int32 a = 2; int32 b = 3;
                          double resultat = 4; int32 port = 5; }
 ```
+<img width="1845" height="887" alt="Capture d&#39;écran 2026-12-13 174918" src="https://github.com/user-attachments/assets/ce9cab0d-12c6-417d-9658-9c3d451bb9b7" />
 
 Dépendances ajoutées au `pom.xml` :
 - `calcul-service` : `spring-grpc-server-spring-boot-starter`, `grpc-services` (réflexion + santé), BOM `spring-grpc-dependencies` 1.0.3.
