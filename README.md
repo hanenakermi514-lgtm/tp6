@@ -39,7 +39,8 @@ Ce TP prolonge le TP5 (Spring Cloud : Eureka, Gateway, Config Server, OpenFeign)
 
 Les six programmes tournent simultanément dans IntelliJ (fenêtre *Services*) :
 
-> 📷 **[CAPTURE : Capture_d_écran_2026-12-05_104324.png]** – Services IntelliJ
+> <img width="637" height="348" alt="Capture d&#39;écran 2026-12-05 104324" src="https://github.com/user-attachments/assets/bfc415e0-e542-4865-9353-0e8e569c92ab" />
+
 
 **Chemin d'une requête `POST /historique-service/operations` :**
 
@@ -89,21 +90,23 @@ Dépendances ajoutées au `pom.xml` :
 
 **Vérification dans config-service** (`localhost:9999/calcul-service/default`) : la propriété `eureka.instance.metadata-map.grpc.port` apparaît avec sa valeur non résolue `${spring.grpc.server.port}`, ainsi que `calcul.max-operande=2000`.
 
-> 📷 **[CAPTURE : Capture_d_écran_2026-12-02_223728.png]** – Config server – calcul-service
-> 📷 **[CAPTURE : Capture_d_écran_2026-12-03_132940.png]** – Config server – calcul-service (après commit)
+<img width="1917" height="522" alt="Capture d&#39;écran 2026-12-02 223728" src="https://github.com/user-attachments/assets/d26dfd39-dfa7-4ee6-b8df-d821d3a4130e" />
 
 **Vérification dans Eureka** : `CALCUL-SERVICE` est `UP (2)` (8083 et 8084), à côté de `CONFIG-SERVICE`, `GATEWAY-SERVICE` et `HISTORIQUE-SERVICE`.
 
-> 📷 **[CAPTURE : Capture_d_écran_2026-12-02_225659.png]** – Tableau de bord Eureka
+<img width="1910" height="865" alt="Capture d&#39;écran 2026-12-02 225659" src="https://github.com/user-attachments/assets/ff8e883d-9704-4fbf-927d-d448810508e6" />
+
 
 L'API REST de l'annuaire (`/eureka/apps/CALCUL-SERVICE`) montre, pour chaque instance, le bloc `<metadata>` contenant `grpc.port` : c'est exactement ce que lit `historique-service`.
 
-> 📷 **[CAPTURE : Capture_d_écran_2026-12-02_225725.png]** – Eureka – XML des instances
+<img width="1325" height="960" alt="Capture d&#39;écran 2026-12-02 225725" src="https://github.com/user-attachments/assets/a797d8a4-ef44-436f-a976-72e8117b36d6" />
+
 
 **L'API REST est intacte** : Swagger UI de `calcul-service` répond toujours (`GET /calcul/somme?a=4&b=5` → `9`, `a=2&b=3` → `5`).
 
-> 📷 **[CAPTURE : Capture_d_écran_2026-12-03_133706.png]** – REST somme 4+5
-> 📷 **[CAPTURE : Capture_d_écran_2026-12-03_214138.png]** – REST somme 2+3
+<img width="1823" height="943" alt="Capture d&#39;écran 2026-12-03 214138" src="https://github.com/user-attachments/assets/8af33a74-bf59-4b71-91fa-0b88cf980c50" />
+<img width="1422" height="975" alt="Capture d&#39;écran 2026-12-03 133706" src="https://github.com/user-attachments/assets/e6d2b0da-0b45-4dc2-a5b6-9db86097cba9" />
+
 
 ### Test direct du serveur gRPC avec Postman (étape C.5)
 
@@ -115,11 +118,14 @@ Postman (mode gRPC, adresse `localhost:9093`, méthode `Calcul / Calculer` déco
 | `{"operateur":"somme","a":10,"b":7}` | `0 OK` | `resultat: 17`, `port: 8083` |
 | `{"operateur":"division","a":8,"b":0}` | `3 INVALID_ARGUMENT` | « Erreur : Division par 0 impossible » |
 | `{"operateur":"racine","a":8,"b":0}` | `3 INVALID_ARGUMENT` | « Erreur : Operateur inconnu : racine » |
+<img width="1217" height="906" alt="Capture d&#39;écran 2026-12-03 215114" src="https://github.com/user-attachments/assets/eb424912-74fb-42cd-8fa6-e3eeb72950a1" />
 
-> 📷 **[CAPTURE : Capture_d_écran_2026-12-03_221041.png]** – Postman somme 8+2
-> 📷 **[CAPTURE : Capture_d_écran_2026-12-03_220947.png]** – Postman somme 10+7
-> 📷 **[CAPTURE : Capture_d_écran_2026-12-03_221244.png]** – Postman division par zéro
-> 📷 **[CAPTURE : Capture_d_écran_2026-12-03_221303.png]** – Postman opérateur inconnu
+<img width="1027" height="831" alt="Capture d&#39;écran 2026-12-03 220947" src="https://github.com/user-attachments/assets/55e37e83-3d77-4832-b1ca-cfa3e2928c8f" />
+
+<img width="935" height="841" alt="Capture d&#39;écran 2026-12-03 221244" src="https://github.com/user-attachments/assets/78a18509-ed94-405e-ab24-6bcd2197894b" />
+
+<img width="960" height="862" alt="Capture d&#39;écran 2026-12-03 221303" src="https://github.com/user-attachments/assets/0158988d-f534-4669-ada9-00fbfb811343" />
+
 
 On remarque que le champ `port` de la réponse permet de savoir quelle instance a répondu, et qu'en cas d'erreur le client ne reçoit **aucun** `CalculReponse`, seulement un statut gRPC accompagné d'une description (lue par `e.getStatus().getDescription()`).
 
@@ -138,11 +144,16 @@ On remarque que le champ `port` de la réponse permet de savoir quelle instance 
 | `POST /operations` `division 7,2` | 201 | `id:5`, `resultat: 3.5` |
 | `GET /operations` | 200 | tableau JSON de toutes les opérations |
 
-> 📷 **[CAPTURE : Capture_d_écran_2026-12-03_213829.png]** – POST somme 8+2
-> 📷 **[CAPTURE : Capture_d_écran_2026-12-03_214041.png]** – GET operations
-> 📷 **[CAPTURE : Capture_d_écran_2026-12-03_215400.png]** – POST 600+1
-> 📷 **[CAPTURE : Capture_d_écran_2026-12-03_215657.png]** – POST produit
-> 📷 **[CAPTURE : Capture_d_écran_2026-12-03_215726.png]** – POST division
+<img width="1827" height="896" alt="Capture d&#39;écran 2026-12-03 213829" src="https://github.com/user-attachments/assets/c7e3d59a-148a-4bf4-bd56-94336897dd7d" />
+
+<img width="1917" height="945" alt="Capture d&#39;écran 2026-12-03 215933" src="https://github.com/user-attachments/assets/c0cda81d-4225-4463-9428-eed920e1643b" />
+
+<img width="1855" height="952" alt="Capture d&#39;écran 2026-12-03 215400" src="https://github.com/user-attachments/assets/ba6bb366-f8f7-4190-a209-2917d058b989" />
+
+<img width="1746" height="865" alt="Capture d&#39;écran 2026-12-03 215657" src="https://github.com/user-attachments/assets/d175adb9-8a83-4ab6-890b-0b92efe22f37" />
+
+<img width="1822" height="961" alt="Capture d&#39;écran 2026-12-03 215726" src="https://github.com/user-attachments/assets/591e5c65-3151-4c9e-8ebb-28957aba6c62" />
+
 
 Les traces gRPC dans les consoles des deux instances alternent entre `[calcul-service:8083]` et `[calcul-service:8084]` : c'est la répartition de charge écrite à la main dans `CalculGrpcClient`.
 
@@ -150,7 +161,8 @@ Les traces gRPC dans les consoles des deux instances alternent entre `[calcul-se
 
 **E.1 – Rien n'a changé pour le client.** La passerelle (8888) route uniquement du HTTP. `/actuator/gateway/routes` liste les routes dynamiques `CALCUL-SERVICE`, `HISTORIQUE-SERVICE` et `CONFIG-SERVICE` (`lb://...`, filtre `RewritePath`) ; aucune ne mentionne un port gRPC.
 
-> 📷 **[CAPTURE : Capture_d_écran_2026-12-03_214314.png]** – Routes de la passerelle
+<img width="1917" height="560" alt="Capture d&#39;écran 2026-12-03 214314" src="https://github.com/user-attachments/assets/78140c1b-6c15-4d95-91a5-87944fbd3d46" />
+
 
 Test via la passerelle : `POST /historique-service/operations` avec `{"operateur":"soustraction","a":10,"b":4}` → **201**, `id:6`, `resultat: 6`, puis `GET /historique-service/operations` liste bien les opérations 1 à 6.
 
@@ -164,8 +176,8 @@ Test via la passerelle : `POST /historique-service/operations` avec `{"operateur
 - l'instance rafraîchie applique la nouvelle limite aux appels **REST** comme **gRPC** : `600 + 1` → `INVALID_ARGUMENT` « Erreur : operande hors limite (max 500) » (Postman, port 9093) et **400** sur le Swagger de 8083 ;
 - l'autre instance, non rafraîchie, garde l'ancienne limite (2000) : c'est pourquoi le `POST somme 600,1` via `historique-service` a répondu 201 / `601` (capture ci-dessus, requête routée vers l'instance non rafraîchie). **Toutes les instances doivent être rafraîchies** pour avoir un comportement cohérent.
 
-> 📷 **[CAPTURE : Capture_d_écran_2026-12-03_215158.png]** – Postman – limite 500
-> 📷 **[CAPTURE : Capture_d_écran_2026-12-03_215253.png]** – Swagger 8083 – 400 limite 500
+<img width="1275" height="887" alt="Capture d&#39;écran 2026-12-03 215158" src="https://github.com/user-attachments/assets/b7492bcf-87f1-4aed-85a1-898103d91db1" />
+<img width="1838" height="952" alt="Capture d&#39;écran 2026-12-03 215253" src="https://github.com/user-attachments/assets/9a57fef5-8f1d-4306-a4e3-d8e1e2aae530" />
 
 Cela fonctionne en gRPC sans `@RefreshScope` car `CalculGrpcService` relit `calcul.max-operande` dans l'`Environment` à chaque appel (un bean proxifié par `@RefreshScope` ne peut pas être enregistré comme `BindableService`).
 
