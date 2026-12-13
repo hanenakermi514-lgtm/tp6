@@ -1,4 +1,3 @@
-
 # TP6 gRPC : Microservices « Calculatrice » avec gRPC et Protocol Buffers
 
 **Faculté des Sciences de Sfax – Département d'informatique et des Communications**
@@ -40,8 +39,9 @@ Ce TP prolonge le TP5 (Spring Cloud : Eureka, Gateway, Config Server, OpenFeign)
 
 Les six programmes tournent simultanément dans IntelliJ (fenêtre *Services*) :
 
-> <img width="637" height="348" alt="Capture d&#39;écran 2026-12-05 104324" src="https://github.com/user-attachments/assets/bfc415e0-e542-4865-9353-0e8e569c92ab" />
+<img width="637" height="348" alt="Capture d&#39;écran 2026-12-05 104324" src="https://github.com/user-attachments/assets/bfc415e0-e542-4865-9353-0e8e569c92ab" />
 
+*Capture d'écran 2026-12-05 104324 – Services IntelliJ : les six programmes en cours d'exécution*
 
 **Chemin d'une requête `POST /historique-service/operations` :**
 
@@ -75,7 +75,10 @@ message CalculRequest  { string operateur = 1; int32 a = 2; int32 b = 3; }
 message CalculReponse  { string operateur = 1; int32 a = 2; int32 b = 3;
                          double resultat = 4; int32 port = 5; }
 ```
+
 <img width="1845" height="887" alt="Capture d&#39;écran 2026-12-13 174918" src="https://github.com/user-attachments/assets/ce9cab0d-12c6-417d-9658-9c3d451bb9b7" />
+
+*Capture d'écran 2026-12-13 174918 – Compilation du contrat calcul.proto (code généré)*
 
 Dépendances ajoutées au `pom.xml` :
 - `calcul-service` : `spring-grpc-server-spring-boot-starter`, `grpc-services` (réflexion + santé), BOM `spring-grpc-dependencies` 1.0.3.
@@ -94,21 +97,29 @@ Dépendances ajoutées au `pom.xml` :
 
 <img width="1917" height="522" alt="Capture d&#39;écran 2026-12-02 223728" src="https://github.com/user-attachments/assets/d26dfd39-dfa7-4ee6-b8df-d821d3a4130e" />
 
+*Capture d'écran 2026-12-02 223728 – Config-service : localhost:9999/calcul-service/default (grpc.port et limite)*
+
 **Vérification dans Eureka** : `CALCUL-SERVICE` est `UP (2)` (8083 et 8084), à côté de `CONFIG-SERVICE`, `GATEWAY-SERVICE` et `HISTORIQUE-SERVICE`.
 
 <img width="1910" height="865" alt="Capture d&#39;écran 2026-12-02 225659" src="https://github.com/user-attachments/assets/ff8e883d-9704-4fbf-927d-d448810508e6" />
 
+*Capture d'écran 2026-12-02 225659 – Tableau de bord Eureka : CALCUL-SERVICE UP (2)*
 
 L'API REST de l'annuaire (`/eureka/apps/CALCUL-SERVICE`) montre, pour chaque instance, le bloc `<metadata>` contenant `grpc.port` : c'est exactement ce que lit `historique-service`.
 
 <img width="1325" height="960" alt="Capture d&#39;écran 2026-12-02 225725" src="https://github.com/user-attachments/assets/a797d8a4-ef44-436f-a976-72e8117b36d6" />
 
+*Capture d'écran 2026-12-02 225725 – Eureka : XML de CALCUL-SERVICE avec la métadonnée grpc.port*
 
 **L'API REST est intacte** : Swagger UI de `calcul-service` répond toujours (`GET /calcul/somme?a=4&b=5` → `9`, `a=2&b=3` → `5`).
 
 <img width="1823" height="943" alt="Capture d&#39;écran 2026-12-03 214138" src="https://github.com/user-attachments/assets/8af33a74-bf59-4b71-91fa-0b88cf980c50" />
+
+*Capture d'écran 2026-12-03 214138 – REST : somme 2+3 = 5 (Swagger UI de calcul-service)*
+
 <img width="1422" height="975" alt="Capture d&#39;écran 2026-12-03 133706" src="https://github.com/user-attachments/assets/e6d2b0da-0b45-4dc2-a5b6-9db86097cba9" />
 
+*Capture d'écran 2026-12-03 133706 – REST : somme 4+5 = 9 (Swagger UI de calcul-service)*
 
 ### Test direct du serveur gRPC avec Postman (étape C.5)
 
@@ -120,14 +131,22 @@ Postman (mode gRPC, adresse `localhost:9093`, méthode `Calcul / Calculer` déco
 | `{"operateur":"somme","a":10,"b":7}` | `0 OK` | `resultat: 17`, `port: 8083` |
 | `{"operateur":"division","a":8,"b":0}` | `3 INVALID_ARGUMENT` | « Erreur : Division par 0 impossible » |
 | `{"operateur":"racine","a":8,"b":0}` | `3 INVALID_ARGUMENT` | « Erreur : Operateur inconnu : racine » |
+
 <img width="1217" height="906" alt="Capture d&#39;écran 2026-12-03 215114" src="https://github.com/user-attachments/assets/eb424912-74fb-42cd-8fa6-e3eeb72950a1" />
+
+*Capture d'écran 2026-12-03 215114 – Postman gRPC : somme 8+2 = 10 (port 8083)*
 
 <img width="1027" height="831" alt="Capture d&#39;écran 2026-12-03 220947" src="https://github.com/user-attachments/assets/55e37e83-3d77-4832-b1ca-cfa3e2928c8f" />
 
+*Capture d'écran 2026-12-03 220947 – Postman gRPC : somme 10+7 = 17 (port 8083)*
+
 <img width="935" height="841" alt="Capture d&#39;écran 2026-12-03 221244" src="https://github.com/user-attachments/assets/78a18509-ed94-405e-ab24-6bcd2197894b" />
+
+*Capture d'écran 2026-12-03 221244 – Postman gRPC : division par zéro (INVALID_ARGUMENT)*
 
 <img width="960" height="862" alt="Capture d&#39;écran 2026-12-03 221303" src="https://github.com/user-attachments/assets/0158988d-f534-4669-ada9-00fbfb811343" />
 
+*Capture d'écran 2026-12-03 221303 – Postman gRPC : opérateur inconnu (INVALID_ARGUMENT)*
 
 On remarque que le champ `port` de la réponse permet de savoir quelle instance a répondu, et qu'en cas d'erreur le client ne reçoit **aucun** `CalculReponse`, seulement un statut gRPC accompagné d'une description (lue par `e.getStatus().getDescription()`).
 
@@ -148,14 +167,23 @@ On remarque que le champ `port` de la réponse permet de savoir quelle instance 
 
 <img width="1827" height="896" alt="Capture d&#39;écran 2026-12-03 213829" src="https://github.com/user-attachments/assets/c7e3d59a-148a-4bf4-bd56-94336897dd7d" />
 
+*Capture d'écran 2026-12-03 213829 – historique-service : POST /operations somme 8+2 (201)*
+
 <img width="1917" height="945" alt="Capture d&#39;écran 2026-12-03 215933" src="https://github.com/user-attachments/assets/c0cda81d-4225-4463-9428-eed920e1643b" />
+
+*Capture d'écran 2026-12-03 215933 – historique-service : GET /operations (liste des opérations)*
 
 <img width="1855" height="952" alt="Capture d&#39;écran 2026-12-03 215400" src="https://github.com/user-attachments/assets/ba6bb366-f8f7-4190-a209-2917d058b989" />
 
+*Capture d'écran 2026-12-03 215400 – historique-service : POST /operations somme 600+1 (201, résultat 601)*
+
 <img width="1746" height="865" alt="Capture d&#39;écran 2026-12-03 215657" src="https://github.com/user-attachments/assets/d175adb9-8a83-4ab6-890b-0b92efe22f37" />
+
+*Capture d'écran 2026-12-03 215657 – historique-service : POST /operations produit 60×1 (201)*
 
 <img width="1822" height="961" alt="Capture d&#39;écran 2026-12-03 215726" src="https://github.com/user-attachments/assets/591e5c65-3151-4c9e-8ebb-28957aba6c62" />
 
+*Capture d'écran 2026-12-03 215726 – historique-service : POST /operations division 7÷2 (201, 3.5)*
 
 Les traces gRPC dans les consoles des deux instances alternent entre `[calcul-service:8083]` et `[calcul-service:8084]` : c'est la répartition de charge écrite à la main dans `CalculGrpcClient`.
 
@@ -165,13 +193,18 @@ Les traces gRPC dans les consoles des deux instances alternent entre `[calcul-se
 
 <img width="1917" height="560" alt="Capture d&#39;écran 2026-12-03 214314" src="https://github.com/user-attachments/assets/78140c1b-6c15-4d95-91a5-87944fbd3d46" />
 
+*Capture d'écran 2026-12-03 214314 – Passerelle : /actuator/gateway/routes*
 
 Test via la passerelle : `POST /historique-service/operations` avec `{"operateur":"soustraction","a":10,"b":4}` → **201**, `id:6`, `resultat: 6`, puis `GET /historique-service/operations` liste bien les opérations 1 à 6.
 
-> 📷 **[CAPTURE : Capture_d_écran_2026-12-03_215846.png]** – Requête soustraction
-> 📷 **[CAPTURE : Capture_d_écran_2026-12-03_215851.png]** – Réponse soustraction
-> 📷 **[CAPTURE : Capture_d_écran_2026-12-03_215921.png]** – GET operations via passerelle
-> 📷 **[CAPTURE : Capture_d_écran_2026-12-03_215933.png]** – Liste des opérations
+> 📷 **<img width="1746" height="987" alt="Capture d&#39;écran 2026-12-03 215846" src="https://github.com/user-attachments/assets/e2981303-9df7-4382-a50f-f6e723a6cbdf" />
+** – Requête soustraction
+> 📷 **<img width="1796" height="952" alt="Capture d&#39;écran 2026-12-03 215851" src="https://github.com/user-attachments/assets/f5a105e8-72e6-4bc9-9a47-5c34018833f5" />
+** – Réponse soustraction
+> 📷 **<img width="1888" height="968" alt="Capture d&#39;écran 2026-12-03 215921" src="https://github.com/user-attachments/assets/2ceffa81-1a8a-40b1-a9b0-e73b31c0b962" />
+** – GET operations via passerelle
+> 📷 **<img width="1917" height="945" alt="Capture d&#39;écran 2026-12-03 215933" src="https://github.com/user-attachments/assets/778446ca-2777-4caa-ad83-5dbb36c7fead" />
+** – Liste des opérations
 
 **E.2 – Limite modifiée dans le dépôt Git.** Dans `calcul-service.properties` : `calcul.max-operande=500`, commit, puis `POST /actuator/refresh` sur une seule instance. Constat :
 
@@ -179,7 +212,12 @@ Test via la passerelle : `POST /historique-service/operations` avec `{"operateur
 - l'autre instance, non rafraîchie, garde l'ancienne limite (2000) : c'est pourquoi le `POST somme 600,1` via `historique-service` a répondu 201 / `601` (capture ci-dessus, requête routée vers l'instance non rafraîchie). **Toutes les instances doivent être rafraîchies** pour avoir un comportement cohérent.
 
 <img width="1275" height="887" alt="Capture d&#39;écran 2026-12-03 215158" src="https://github.com/user-attachments/assets/b7492bcf-87f1-4aed-85a1-898103d91db1" />
+
+*Capture d'écran 2026-12-03 215158 – Postman gRPC : somme 600+1 refusée (limite 500)*
+
 <img width="1838" height="952" alt="Capture d&#39;écran 2026-12-03 215253" src="https://github.com/user-attachments/assets/9a57fef5-8f1d-4306-a4e3-d8e1e2aae530" />
+
+*Capture d'écran 2026-12-03 215253 – REST (8083) : somme 600+1 refusée, erreur 400 (limite 500)*
 
 Cela fonctionne en gRPC sans `@RefreshScope` car `CalculGrpcService` relit `calcul.max-operande` dans l'`Environment` à chaque appel (un bean proxifié par `@RefreshScope` ne peut pas être enregistré comme `BindableService`).
 
