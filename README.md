@@ -1,4 +1,4 @@
-<img width="1845" height="887" alt="Capture d&#39;écran 2026-12-13 174918" src="https://github.com/user-attachments/assets/f9ef2d5e-9243-44c6-8a56-98f11e2fc56b" />
+
 # TP6 gRPC : Microservices « Calculatrice » avec gRPC et Protocol Buffers
 
 **Faculté des Sciences de Sfax – Département d'informatique et des Communications**
